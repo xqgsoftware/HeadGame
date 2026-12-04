@@ -1,0 +1,35 @@
+USE YOUR HEAD! — PACZKA NA SERWER
+
+1. Rozpakuj ZIP.
+2. Wgraj CAŁĄ zawartość rozpakowanej paczki do wybranego katalogu strony.
+   Plik index.html ma być bezpośrednio w tym katalogu, obok assets/, brand/,
+   models/, wasm/ i licenses/. Nie dodawaj dodatkowego katalogu dist/.
+3. Otwórz adres przez HTTPS. Kamera na zwykłym zdalnym HTTP jest blokowana przez
+   przeglądarki. Localhost służy wyłącznie do lokalnych testów.
+4. Nie trzeba instalować Node.js, pnpm ani uruchamiać backendu na serwerze.
+5. Serwer powinien zwracać .js jako JavaScript, .css jako text/css,
+   .wasm jako application/wasm, a .tflite jako application/octet-stream.
+   Nie zamieniaj brakujących plików modelu/WASM na stronę index.html.
+6. Zachowaj wszystkie katalogi i pliki licencyjne. Gra działa w katalogu głównym
+   domeny albo w podkatalogu, np. https://twoja-domena.pl/use-your-head/.
+   Jeśli serwer wymaga końcowego ukośnika, skonfiguruj zwykłe przekierowanie na
+   adres katalogu z ukośnikiem.
+7. Po podmianie wcześniejszej wersji odśwież stronę Ctrl+F5. Przy CDN odśwież cache
+   index.html. Nie pomijaj nowych plików assets o zmienionych nazwach.
+8. Przetestuj Enable camera, kalibrację, dźwięk, Stop i link do filmu.
+
+PRYWATNOŚĆ
+Kod gry nie używa cookies ani trwałego zapisu wyników/ustawień. Model i WASM
+są w paczce; nie potrzeba CDN z modelem. YouTube jest zwykłym linkiem,
+bez osadzonego odtwarzacza.
+Przed publikacją sprawdź, czy hosting/CDN lub dołączone przez Ciebie skrypty
+nie dodają własnych cookies, analityki lub innych mechanizmów śledzenia.
+Browser może sam cache'ować pliki i pamiętać zgodę na kamerę.
+Szczegóły: PRIVACY.md. Licencje: LICENSE, THIRD_PARTY_NOTICES.md i licenses/.
+
+FILM O GRZE
+https://youtu.be/Wwu5b-2Au98
+Cały banner „The story behind Use Your Head!” otwiera film w nowej karcie.
+
+Paczka zawiera wyłącznie gotowe pliki statyczne i tę instrukcję.
+Nie zawiera node_modules, źródeł TypeScript, prywatnego briefu ani plików testowych.

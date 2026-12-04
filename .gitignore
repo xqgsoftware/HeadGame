@@ -1,0 +1,33 @@
+node_modules/
+dist/
+coverage/
+.vitest/
+.sites-runtime/
+.site-artifacts/
+test-results/
+playwright-report/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Generated from the pinned MediaPipe package by assets:sync
+public/wasm/
+
+# Generated deployment artifacts and copied root notices
+releases/
+public/LICENSE
+public/THIRD_PARTY_NOTICES.md
+public/WDROZENIE.txt
+
+# Private planning and local QA reports
+/PROJECT_BRIEF.txt
+/PROJECT_PLAN.md
+/MILESTONE_*.md
+/RELEASE_*.md
+/COOKIE_STORAGE_AUDIT.md
+/GITHUB_PREPARATION_AUDIT.md
+/OPEN_SOURCE_AUDIT.md
+/public/LICENSE_SCOPE.md
