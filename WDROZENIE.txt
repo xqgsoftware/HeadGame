@@ -1,4 +1,5 @@
 USE YOUR HEAD! — PACZKA NA SERWER
+Aktualny adres gry: https://lineye.pl/head_game/
 
 1. Rozpakuj ZIP.
 2. Wgraj CAŁĄ zawartość rozpakowanej paczki do wybranego katalogu strony.
@@ -16,7 +17,7 @@ USE YOUR HEAD! — PACZKA NA SERWER
    adres katalogu z ukośnikiem.
 7. Po podmianie wcześniejszej wersji odśwież stronę Ctrl+F5. Przy CDN odśwież cache
    index.html. Nie pomijaj nowych plików assets o zmienionych nazwach.
-8. Przetestuj Enable camera, kalibrację, dźwięk, Stop i link do filmu.
+8. Przetestuj Enable camera, automatyczny start, dźwięk, Stop i link do filmu.
 
 PRYWATNOŚĆ
 Kod gry nie używa cookies ani trwałego zapisu wyników/ustawień. Model i WASM

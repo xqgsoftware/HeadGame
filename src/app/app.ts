@@ -34,7 +34,7 @@ export function mountApp(root: HTMLElement): void {
   const cameraSelect = el<HTMLSelectElement>('#camera-select'), resolution = el<HTMLSelectElement>('#resolution');
   const thresholdSlider = el<HTMLInputElement>('#threshold'), widthSlider = el<HTMLInputElement>('#paddle-width'), sensitivitySlider = el<HTMLInputElement>('#sensitivity');
   const seated = el<HTMLInputElement>('#seated'), debugToggle = el<HTMLInputElement>('#debug-toggle');
-  const calibrate = el<HTMLButtonElement>('#calibrate'), pause = el<HTMLButtonElement>('#pause');
+  const pause = el<HTMLButtonElement>('#pause');
   const fullscreen = el<HTMLButtonElement>('.fullscreen-button');
 
   let phase: Phase = 'welcome', source: 'head' | 'mouse' = 'head';
@@ -151,8 +151,6 @@ export function mountApp(root: HTMLElement): void {
     el('#recalibrate').hidden = phase !== 'live' || source !== 'head';
     pause.hidden = phase !== 'live';
     pause.textContent = manuallyPaused ? text.resume : text.pause;
-    calibrate.hidden = phase !== 'calibration';
-    calibrate.disabled = !!hint || presence.state !== 'ready';
     arena.dataset.phase = phase;
     canvas.dataset.faceHeight = latestFace?.height.toFixed(5) ?? '';
     canvas.dataset.boardWidth = String(board.width);
@@ -169,7 +167,7 @@ export function mountApp(root: HTMLElement): void {
       if (manuallyPaused) message = text.paused;
       else if (source === 'head') {
         if (hint && presence.state !== 'grace') message = phase === 'live' ? 'Tracking paused. ' + hint : hint;
-        else if (presence.state === 'recovering') message = text.recovering + ' · ' + Math.ceil(presence.remaining / 1000);
+        else if (presence.state === 'recovering') message = (phase === 'calibration' ? text.autoStart : text.recovering) + ' · ' + Math.ceil(presence.remaining / 1000);
         else if (presence.state === 'lost' || presence.state === 'searching') message = text.lost;
         else if (phase === 'calibration') message = text.ready;
       }
@@ -265,6 +263,7 @@ export function mountApp(root: HTMLElement): void {
         const valid = !!latestFace && !!rawPoint && !hint;
         presence.update(valid, now);
         if (rawPoint && valid) setPoint(rawPoint);
+        if (phase === 'calibration' && valid && presence.state === 'ready') finishAutomaticSetup();
       } catch {
         stopSession(); showError(text.detectorError); return;
       }
@@ -334,7 +333,7 @@ export function mountApp(root: HTMLElement): void {
     const size = boardForCamera(video.videoWidth, video.videoHeight);
     if (size.width === board.width && size.height === board.height) return;
     configureBoard(size,true);
-    if (detector) { phase = 'calibration'; manuallyPaused = false; resetTracking(); updateUi(); }
+    if (detector) { phase = 'calibration'; resetTracking(); updateUi(); }
   });
 
   el('#enable-camera').addEventListener('click', () => void beginCamera());
@@ -345,14 +344,15 @@ export function mountApp(root: HTMLElement): void {
     void audio.unlock().then(updateMediaUi);
     point = {x:480,y:410}; input.position = point; input.source = 'mouse'; input.active = true; startOrResumeGame(); updateUi();
   });
-  calibrate.addEventListener('click', () => {
-    if (!rawPoint || hint || presence.state !== 'ready') return;
-    void audio.unlock().then(updateMediaUi);
+  function finishAutomaticSetup(): void {
+    if (phase !== 'calibration' || document.hidden || !rawPoint || hint || faceCount !== 1 || presence.state !== 'ready') return;
     anchor = {...rawPoint}; motion.reset(); setPoint(rawPoint);
-    phase = 'live'; input.source = 'head'; input.active = true; startOrResumeGame(); updateUi();
-  });
+    phase = 'live'; input.source = 'head'; input.active = !manuallyPaused;
+    startOrResumeGame(); updateUi();
+  }
   el('#recalibrate').addEventListener('click', () => {
-    phase = 'calibration'; manuallyPaused = false; resetTracking(); updateUi();
+    phase = 'calibration'; resetTracking(); updateUi();
+    void audio.unlock().then(updateMediaUi);
   });
   pause.addEventListener('click', () => {
     manuallyPaused = !manuallyPaused;

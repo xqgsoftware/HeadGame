@@ -13,5 +13,10 @@ See [the brand notice](public/brand/README.md) for permitted redistribution and
 reserved branding rights. This exception concerns the brand asset, not the game
 source code. You can replace or remove the branding in your own versions.
 
+The user-supplied gameplay screenshot at `docs/images/headgame-screenshot.png`
+is copyright 2026 xqgsoftware and is excluded from the MIT grant, including the
+photographic likeness and branding shown in it. Unchanged redistribution alongside
+this project's documentation is permitted; other uses require permission.
+
 A dependency's license is not changed by this project's package.json metadata.
 Keep the relevant copyright/license notices when redistributing third-party work.

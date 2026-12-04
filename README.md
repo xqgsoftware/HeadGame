@@ -1,22 +1,27 @@
 # HeadGame — Use Your Head!
 
-**[Play online](http://xqg.com.pl/head_game/)** · **[Watch the story on YouTube](https://www.youtube.com/watch?v=Wwu5b-2Au98)** · **[XQG Games channel](https://www.youtube.com/channel/UCtI3ro0cN87kw2jhUg6Ydog)**
+**[Play online](https://lineye.pl/head_game/)** · **[Watch the story on YouTube](https://www.youtube.com/watch?v=Wwu5b-2Au98)** · **[XQG Games channel](https://www.youtube.com/channel/UCtI3ro0cN87kw2jhUg6Ydog)**
+
+![HeadGame webcam-controlled gameplay](docs/images/headgame-screenshot.png)
 
 A free, open-source webcam-controlled brick breaker by **xqgsoftware / XQG Games**.
 Move gently with your whole body: the paddle follows your chin in two dimensions.
 Mouse controls are available too.
 
-Camera access requires **HTTPS or localhost**. If the hosted page is opened over
-HTTP, use mouse controls or serve the game over HTTPS.
+Camera access requires **HTTPS or localhost**. The online link above uses HTTPS.
 
 ## Play
 
 1. Choose **Classic** or **60-second challenge**.
 2. Select **Enable camera**, allow browser access and find a comfortable position
    with enough clear space around you. A small face in the frame is expected.
-3. Select **Calibrate & continue**. The ball launches automatically.
+3. Look toward the camera and hold a comfortable starting position briefly.
+   Setup completes automatically after stable face detection, then the launch countdown begins.
 4. Catch falling balls on the **top** of your paddle. Its ends aim diagonal rebounds.
 5. Catch bonus capsules, clear the bricks and advance automatically through levels.
+
+**Reset position** lets the game recapture a comfortable starting position automatically,
+without restarting the level. It does not cancel a manual pause.
 
 **Pause** freezes gameplay and audio. Losing tracking pauses the game after a short
 grace period; returning requires stable detection. **Stop camera / back** releases

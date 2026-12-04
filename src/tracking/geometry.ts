@@ -25,6 +25,6 @@ export function calibrationHint(face: Face | null, point: Point | null, count: n
   if (face.height < 0.04) return 'Your face is very small. Try more light or step slightly closer.';
   if (face.height > 0.5) return 'Move a little farther from the camera.';
   if (point.x < board.width * 0.1 || point.x > board.width * 0.9 ||
-      point.y < board.height * 0.15 || point.y > board.height * 0.98) return 'Move your face toward the middle of the camera view to calibrate.';
+      point.y < board.height * 0.15 || point.y > board.height * 0.98) return 'Move your face toward the middle of the camera view to get ready.';
   return '';
 }
